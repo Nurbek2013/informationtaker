@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Ro'yxatdan o'tish</title>
+</head>
+<body>
+    <h1>Ismingizni kiriting:</h1>
+    <input type="text" id="nameInput" placeholder="Ismingizni yozing">
+    <button onclick="sendName()">Yuborish</button>
+    
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+    
+        function sendName() {
+            const name = document.getElementById("nameInput").value.trim();
+            if (name.length < 2 || name.length > 50) {
+                alert("Ism 2 dan 50 gacha belgi bo'lishi kerak!");
+                return;
+            }
+            tg.sendData(name);
+            tg.close();
+        }
+    </script>
+
+</body>
+</html>
